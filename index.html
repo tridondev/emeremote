@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emeremote - Find Your Remote Dream Job</title>
+     <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1V0JSY53KM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-1V0JSY53KM');
+    </script>
+    <!-- End Google Analytics -->
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
+    <!-- End Google AdSense -->
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .job-card {
+            animation: fadeIn 0.3s ease-out;
+        }
+        .job-listing {
+            transition: all 0.2s ease;
+        }
+        .job-listing:hover {
+            background-color: #f0fdf4;
+            padding-left: 0.75rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-teal-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-emerald-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-xl flex items-center justify-center shadow-lg">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+                            Emeremote
+                        </h1>
+                        <p class="text-xs text-gray-500">Find Your Remote Dream Job</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <button onclick="document.getElementById('csvUpload').click()" class="text-gray-600 hover:text-emerald-600 transition-colors font-medium flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                        Upload Jobs CSV
+                    </button>
+                    <button class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all font-medium">
+                        Post a Job
+                    </button>
+                </div>
+                <input type="file" id="csvUpload" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    Bringing Remote Opportunities Worldwide closer to you
+                </h2>
+                <p class="text-xl text-emerald-100">
+                    Over 85,000+ remote jobs from top companies hiring globally
+                </p>
+            </div>
+
+<!-- Search Bar -->
+<div class="max-w-3xl mx-auto px-4">
+  <div class="bg-white rounded-2xl shadow-2xl p-3">
+
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+
+      <!-- Input with icon -->
+      <div class="flex items-center flex-1 border rounded-xl px-3">
+        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search jobs, companies, skills..."
+          class="flex-1 px-3 py-2 text-gray-800 outline-none text-base sm:text-lg"
+        />
+      </div>
+
+      <!-- Button -->
+      <button
+        onclick="filterJobs()"
+        class="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-2.5 rounded-xl font-semibold hover:shadow-lg transition-all"
+      >
+        Search
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Filters Sidebar - Desktop -->
+            <div class="hidden lg:block w-80 space-y-6">
+                <div class="bg-white rounded-xl shadow-sm p-6 sticky top-24">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                            </svg>
+                            Filters
+                        </h3>
+                        <button onclick="resetFilters()" class="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                            Reset
+                        </button>
+                    </div>
+
+                    <!-- Job Type Filter -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">Job Type</label>
+                        <select id="jobTypeFilter" onchange="filterJobs()" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none">
+                            <option value="all">All Types</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                        </select>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">Category</label>
+                        <select id="categoryFilter" onchange="filterJobs()" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none">
+                            <option value="all">All Categories</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Design">Design</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Product">Product</option>
+                            <option value="Customer Support">Customer Support</option>
+                            <option value="Data">Data</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Operations">Operations</option>
+                            <option value="HR">HR</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort By -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">Sort By</label>
+                        <select id="sortFilter" onchange="filterJobs()" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none">
+                            <option value="recent">Most Recent</option>
+                            <option value="company-asc">Company (A-Z)</option>
+                            <option value="company-desc">Company (Z-A)</option>
+                        </select>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="pt-4 border-t border-gray-200 space-y-2">
+                        <p class="text-sm text-gray-600">
+                            <span class="font-semibold" id="totalJobs">0</span> jobs available
+                        </p>
+                        <p class="text-sm text-gray-600">
+                            <span class="font-semibold" id="totalCompanies">0</span> companies hiring
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Filter Toggle -->
+            <div class="lg:hidden">
+                <button onclick="toggleMobileFilters()" class="w-full bg-white rounded-lg shadow-sm px-4 py-3 flex items-center justify-between mb-4">
+                    <span class="font-semibold text-gray-800 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                        </svg>
+                        Filters & Sort
+                    </span>
+                    <svg id="filterChevron" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+
+                <!-- Mobile Filters -->
+                <div id="mobileFilters" class="hidden bg-white rounded-lg shadow-sm p-4 mb-4 space-y-4">
+                    <select id="jobTypeFilterMobile" onchange="syncFilters('jobType')" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+                        <option value="all">All Types</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                    </select>
+                    <select id="categoryFilterMobile" onchange="syncFilters('category')" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+                        <option value="all">All Categories</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Design">Design</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Product">Product</option>
+                        <option value="Customer Support">Customer Support</option>
+                        <option value="Data">Data</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Operations">Operations</option>
+                        <option value="HR">HR</option>
+                    </select>
+                    <select id="sortFilterMobile" onchange="syncFilters('sort')" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+                        <option value="recent">Most Recent</option>
+                        <option value="company-asc">Company (A-Z)</option>
+                        <option value="company-desc">Company (Z-A)</option>
+                    </select>
+                    <button onclick="resetFilters()" class="w-full text-emerald-600 hover:text-emerald-700 font-medium py-2">
+                        Reset All Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Job Listings -->
+            <div class="flex-1">
+                <div class="mb-6 flex items-center justify-between flex-wrap gap-4">
+                    <h3 id="jobCount" class="text-xl font-bold text-gray-800"></h3>
+                    <button onclick="downloadCSV()" class="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Export CSV
+                    </button>
+                </div>
+
+                <div id="jobListings" class="space-y-4"></div>
+
+                <div id="noResults" class="hidden bg-white rounded-xl shadow-sm p-12 text-center">
+                    <div class="text-6xl mb-4">🔍</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">No jobs found</h3>
+                    <p class="text-gray-600 mb-4">Try adjusting your filters or search terms</p>
+                    <button onclick="resetFilters()" class="text-emerald-600 hover:text-emerald-700 font-medium">
+                        Reset all filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold">Emeremote</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm">Your trusted platform for finding remote opportunities worldwide.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">For Job Seekers</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="hover:text-white cursor-pointer">Browse Jobs</li>
+                        <li class="hover:text-white cursor-pointer">Career Resources</li>
+                        <li class="hover:text-white cursor-pointer">Remote Work Guide</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">For Employers</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="hover:text-white cursor-pointer">Post a Job</li>
+                        <li class="hover:text-white cursor-pointer">Pricing</li>
+                        <li class="hover:text-white cursor-pointer">Hire Remote Talent</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="hover:text-white cursor-pointer">About Us</li>
+                        <li class="hover:text-white cursor-pointer">Contact</li>
+                        <li class="hover:text-white cursor-pointer">Privacy Policy</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>© 2026 Emeremote. All rights reserved. Find your dream remote job today.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data - will be replaced when CSV is uploaded
+        let jobs = 
+[
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Account Executive, WordPress VIP',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/5867610',
+    type: 'Full-time',
+    category: 'Sales',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [1](https://job-boards.greenhouse.io/automatticcareers/jobs/5867610?ref=trueup)[2](https://job-boards.greenhouse.io/automatticcareers)[3](https://automattic.com/jobs/)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Account Executive, Public Sector',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/6381135',
+    type: 'Full-time',
+    category: 'Sales',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [4](https://job-boards.greenhouse.io/automatticcareers/jobs/6381135)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Product Operations Manager, Jetpack',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/7519012',
+    type: 'Full-time',
+    category: 'Operations',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [5](https://job-boards.greenhouse.io/automatticcareers/jobs/7519012)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Senior Revenue Operations Manager',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/7475345',
+    type: 'Full-time',
+    category: 'Revenue Operations',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [6](https://job-boards.greenhouse.io/automatticcareers/jobs/7475345)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Experienced Software Engineer',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/5862239',
+    type: 'Full-time',
+    category: 'Engineering',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [7](https://job-boards.greenhouse.io/automatticcareers/jobs/5862239)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Staff Test Engineer',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/7158820',
+    type: 'Full-time',
+    category: 'Engineering - QA',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [8](https://job-boards.greenhouse.io/automatticcareers/jobs/7158820)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Merchant Sales & Solution Engineer',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/7475297',
+    type: 'Full-time',
+    category: 'Sales Engineering',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [9](https://job-boards.greenhouse.io/automatticcareers/jobs/7475297)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Solutions Engineer - WordPress VIP',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/6382273',
+    type: 'Full-time',
+    category: 'Sales Engineering',
+    location: 'Remote - US/Canada (priority)',
+    posted: 'Unknown'
+  }, // [10](https://job-boards.greenhouse.io/automatticcareers/jobs/6382273)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Happiness Engineer – Customer Support & Success',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/6216089',
+    type: 'Full-time',
+    category: 'Customer Support',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [11](https://job-boards.greenhouse.io/automatticcareers/jobs/6216089)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Brand & Community Lead, Pressable',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/7351909',
+    type: 'Full-time',
+    category: 'Marketing / Brand',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [12](https://job-boards.greenhouse.io/automatticcareers/jobs/7351909?gh_src=af8cd34f1us)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Partner Manager, Automattic for Agencies',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/6610835',
+    type: 'Full-time',
+    category: 'Partnerships / Business Development',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [13](https://job-boards.greenhouse.io/automatticcareers/jobs/6610835)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Partner Manager, Automattic for Agencies (Spanish Speaking)',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/7429737',
+    type: 'Full-time',
+    category: 'Partnerships / Business Development',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [14](https://job-boards.greenhouse.io/automatticcareers/jobs/7429737)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Senior Product Designer',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/2127794',
+    type: 'Full-time',
+    category: 'Design',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [15](https://job-boards.greenhouse.io/automatticcareers/jobs/2127794?gh_src=c1f516761us)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Product Manager, Automattic',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/7280944',
+    type: 'Full-time',
+    category: 'Product',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [16](https://job-boards.greenhouse.io/automatticcareers/jobs/7280944)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Senior Systems Engineer',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/5980233',
+    type: 'Full-time',
+    category: 'Systems / Infrastructure',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [17](https://job-boards.greenhouse.io/automatticcareers/jobs/5980233)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Technical Account Manager, Automattic Special Projects Team',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/6458591',
+    type: 'Full-time',
+    category: 'Technical Account Management',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [18](https://job-boards.greenhouse.io/automatticcareers/jobs/6458591)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+  {
+    company: 'Automattic',
+    companyUrl: 'https://automattic.com/jobs/',
+    title: 'Technical Account Manager, Newspack',
+    jobUrl: 'https://job-boards.greenhouse.io/automatticcareers/jobs/5442133',
+    type: 'Full-time',
+    category: 'Technical Account Management',
+    location: 'Remote - Worldwide',
+    posted: 'Unknown'
+  }, // [19](https://job-boards.greenhouse.io/automatticcareers/jobs/5442133)[2](https://job-boards.greenhouse.io/automatticcareers)
+
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Engineering Team Leader',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/7571485003',
+    type: 'Full-time',
+    category: 'Engineering Management',
+    location: 'Remote - Southeast Asia',
+    posted: 'Unknown'
+  }, // [21](https://weworkremotely.com/)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'People Partner',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6264130003',
+    type: 'Full-time',
+    category: 'People / HR',
+    location: 'Remote - EMEA',
+    posted: 'Unknown'
+  }, // [3](https://weworkremotely.com/100-percent-remote-jobs)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Accountant',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/5922893003',
+    type: 'Full-time',
+    category: 'Finance & Accounting',
+    location: 'Remote - Eastern Europe',
+    posted: 'Unknown'
+  }, // [4](https://weworkremotely.com/remote-jobs/all-jobs)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Backend Engineer (Elixir)',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6214761003',
+    type: 'Full-time',
+    category: 'Engineering',
+    location: 'Remote - Africa',
+    posted: 'Unknown'
+  }, // [5](https://weworkremotely.com/remote-career-paths-exploring-different-remote-job-industries)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Backend Engineer',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/7480985003',
+    type: 'Full-time',
+    category: 'Engineering',
+    location: 'Remote - EMEA',
+    posted: 'Unknown'
+  }, // [6](https://job-boards.greenhouse.io/remotecom/jobs/7480985003)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Staff Backend Engineer',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6209811003',
+    type: 'Full-time',
+    category: 'Engineering',
+    location: 'Remote - Canada',
+    posted: 'Unknown'
+  }, // [7](https://job-boards.greenhouse.io/remotecom/jobs/6209811003?gh_src=3f369f5e3us)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Site Reliability Engineer',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6501526003?gh_src=cc0598333us',
+    type: 'Full-time',
+    category: 'Site Reliability Engineering',
+    location: 'Remote - EMEA',
+    posted: 'Unknown'
+  }, // [8](https://job-boards.greenhouse.io/remotecom/jobs/6501526003?gh_src=cc0598333us)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Site Reliability Engineer',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6112607003?gh_src=22238bbf3us',
+    type: 'Full-time',
+    category: 'Site Reliability Engineering',
+    location: 'Remote - APAC',
+    posted: 'Unknown'
+  }, // [9](https://job-boards.greenhouse.io/remotecom/jobs/6112607003?gh_src=22238bbf3us)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Backend Engineer (Elixir)',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/7571453003',
+    type: 'Full-time',
+    category: 'Engineering',
+    location: 'Remote - Germany',
+    posted: 'Unknown'
+  }, // [10](https://job-boards.greenhouse.io/remotecom/jobs/7571453003)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Product Designer',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6582908003',
+    type: 'Full-time',
+    category: 'Design',
+    location: 'Remote - EMEA',
+    posted: 'Unknown'
+  }, // [11](https://job-boards.greenhouse.io/remotecom/jobs/6582908003)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Product Designer',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6001512003',
+    type: 'Full-time',
+    category: 'Design',
+    location: 'Remote - Global',
+    posted: 'Unknown'
+  }, // [22](https://job-boards.greenhouse.io/remotecom/jobs/6001512003?gh_src=f1bd19b13us)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Product Designer - Pay Ecosystem',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6678920003',
+    type: 'Full-time',
+    category: 'Design',
+    location: 'Remote - EMEA',
+    posted: 'Unknown'
+  }, // [12](https://job-boards.greenhouse.io/remotecom/jobs/6678920003)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Lifecycle Specialist: Contract Management',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6808487003',
+    type: 'Full-time',
+    category: 'Lifecycle Operations',
+    location: 'Remote - Southern Europe',
+    posted: 'Unknown'
+  }, // [13](https://job-boards.greenhouse.io/remotecom/jobs/6808487003)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Lifecycle Specialist: Contracts Management - AMER',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6300995003',
+    type: 'Full-time',
+    category: 'Lifecycle Operations',
+    location: 'Remote - South America',
+    posted: 'Unknown'
+  }, // [14](https://job-boards.greenhouse.io/remotecom/jobs/6300995003?gh_src=22238bbf3us)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Lifecycle Specialist: Time & Attendance - EMEA',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6690895003',
+    type: 'Full-time',
+    category: 'Lifecycle Operations',
+    location: 'Remote - Western Europe',
+    posted: 'Unknown'
+  }, // [15](https://job-boards.greenhouse.io/remotecom/jobs/6690895003)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Lifecycle Specialist, Employee Relations & Transitions',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/7527024003',
+    type: 'Full-time',
+    category: 'Employee Relations / Lifecycle',
+    location: 'Remote - China (Taiwan/Hong Kong region noted)',
+    posted: 'Unknown'
+  }, // [23](https://job-boards.greenhouse.io/remotecom/jobs/7527024003)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Mobility Specialist - APAC',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6688622003',
+    type: 'Full-time',
+    category: 'Mobility',
+    location: 'Remote - APAC',
+    posted: 'Unknown'
+  }, // [17](https://job-boards.greenhouse.io/remotecom/jobs/6688622003)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Benefits Associate, Operations - LATAM',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6807444003',
+    type: 'Full-time',
+    category: 'Benefits Operations',
+    location: 'Remote - Brazil (LATAM)',
+    posted: 'Unknown'
+  }, // [18](https://job-boards.greenhouse.io/remotecom/jobs/6807444003?gh_src=b6d3dc383us)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Onboarding Operations Specialist - AMER',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6086387003',
+    type: 'Full-time',
+    category: 'Onboarding Operations',
+    location: 'Remote - AMER',
+    posted: 'Unknown'
+  }, // [19](https://job-boards.greenhouse.io/remotecom/jobs/6086387003?gh_src=3f369f5e3us)
+  
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Engineering Team Leader (Backend)',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6098646003',
+    type: 'Full-time',
+    category: 'Engineering Management',
+    location: 'Remote - Southern Europe',
+    posted: 'Unknown'
+  }, // source: GH job page loads & is open [2](https://www.amazon.com/Automatic-Watering-Irrigation-Greenhouse-Programmable/dp/B0FX4NHV14)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Engineering Team Leader',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/7571485003',
+    type: 'Full-time',
+    category: 'Engineering Management',
+    location: 'Remote - Southeast Asia',
+    posted: 'Unknown'
+  }, // open [3](https://www.nanaka.co/products/06x08ft-heavy-duty-outdoor-polycarbonate-greenhouse-with-fully-automatic-temperature-control-vent-sak51892)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'People Partner',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6264130003',
+    type: 'Full-time',
+    category: 'People / HR',
+    location: 'Remote - EMEA',
+    posted: 'Unknown'
+  }, // open [4](https://jobs.trueventures.com/companies/automattic/jobs/63922095-merchant-sales-solution-engineer)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Accountant',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/5922893003',
+    type: 'Full-time',
+    category: 'Finance & Accounting',
+    location: 'Remote - Eastern Europe',
+    posted: 'Unknown'
+  }, // open [5](https://www.workingnomads.com/jobs/merchant-sales-solution-engineer-automattic-careers)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Backend Engineer (Elixir)',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6214761003',
+    type: 'Full-time',
+    category: 'Engineering',
+    location: 'Remote - Africa',
+    posted: 'Unknown'
+  }, // open [6](https://automattic.com/work-with-us/)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Backend Engineer (Elixir)',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/7571453003',
+    type: 'Full-time',
+    category: 'Engineering',
+    location: 'Remote - Germany',
+    posted: 'Unknown'
+  }, // open [7](https://help.lever.co/hc/en-us/articles/20087378745501-Filtering-the-candidate-pipeline)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Product Designer',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6582908003',
+    type: 'Full-time',
+    category: 'Design',
+    location: 'Remote - EMEA',
+    posted: 'Unknown'
+  }, // open [8](https://wellfound.com/role/r/graphic-designer)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Senior Product Designer - Pay Ecosystem',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6678920003',
+    type: 'Full-time',
+    category: 'Design',
+    location: 'Remote - EMEA',
+    posted: 'Unknown'
+  }, // open [9](https://wellfound.com/role/r/operations-manager)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Lifecycle Specialist: Contract Management',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6808487003',
+    type: 'Full-time',
+    category: 'Lifecycle Operations',
+    location: 'Remote - Southern Europe',
+    posted: 'Unknown'
+  }, // open [10](https://www.lever.co/open-positions/?filtered=1&location=Remote)
+
+  {
+    company: 'Remote (remote.com)',
+    companyUrl: 'https://remote.com/careers',
+    title: 'Lifecycle Specialist: Contracts Management - AMER',
+    jobUrl: 'https://job-boards.greenhouse.io/remotecom/jobs/6300995003',
+    type: 'Full-time',
+    category: 'Lifecycle Operations',
+    location: 'Remote - South America',
+    posted: 'Unknown'
+  } // open [11](https://jobs.lever.co/weride)
+
+
+
+] 
+;
+
+        function getCompanyInitials(name) {
+            const words = name.split(' ');
+            if (words.length === 1) return name.substring(0, 2).toUpperCase();
+            return words.slice(0, 2).map(w => w[0]).join('').toUpperCase();
+        }
+
+        function getRandomColor(name) {
+            const colors = [
+                'from-emerald-400 to-teal-500',
+                'from-blue-400 to-cyan-500',
+                'from-purple-400 to-pink-500',
+                'from-orange-400 to-red-500',
+                'from-green-400 to-emerald-500',
+                'from-indigo-400 to-purple-500'
+            ];
+            const index = name.charCodeAt(0) % colors.length;
+            return colors[index];
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) return 'Today';
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
+            return `${Math.floor(diffDays / 30)} months ago`;
+        }
+
+        function renderJobs(jobsToRender) {
+            const container = document.getElementById('jobListings');
+            const noResults = document.getElementById('noResults');
+            const jobCount = document.getElementById('jobCount');
+            const totalJobs = document.getElementById('totalJobs');
+            const totalCompanies = document.getElementById('totalCompanies');
+
+            const uniqueCompanies = new Set(jobsToRender.map(j => j.company)).size;
+            
+            totalJobs.textContent = jobsToRender.length;
+            totalCompanies.textContent = uniqueCompanies;
+
+            if (jobsToRender.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+                jobCount.textContent = '0 Jobs Found';
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            jobCount.textContent = `${jobsToRender.length} ${jobsToRender.length === 1 ? 'Job' : 'Jobs'} Available`;
+
+            // Group by company
+            const jobsByCompany = {};
+            jobsToRender.forEach(job => {
+                if (!jobsByCompany[job.company]) {
+                    jobsByCompany[job.company] = [];
+                }
+                jobsByCompany[job.company].push(job);
+            });
+
+            container.innerHTML = Object.entries(jobsByCompany).map(([company, companyJobs]) => `
+                <div class="job-card bg-white rounded-xl shadow-sm hover:shadow-md transition-all border border-gray-100 overflow-hidden">
+                    <!-- Company Header -->
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 bg-gradient-to-br ${getRandomColor(company)} rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0 shadow-md">
+                                ${getCompanyInitials(company)}
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-1">${company}</h3>
+                                <p class="text-gray-600 text-sm flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                    ${companyJobs.length} ${companyJobs.length === 1 ? 'position' : 'positions'} available
+                                </p>
+                            </div>
+                            <a href="${companyJobs[0].companyUrl}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 hover:text-emerald-700 text-sm font-medium flex items-center gap-1">
+                                View All
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Listings -->
+                    <div class="divide-y divide-gray-100">
+                        ${companyJobs.map(job => `
+                            <div class="job-listing p-6 cursor-pointer" onclick="window.open('${job.jobUrl}', '_blank')">
+                                <div class="flex items-start justify-between gap-4">
+                                    <div class="flex-1">
+                                        <h4 class="text-lg font-semibold text-gray-800 mb-2 hover:text-emerald-600">
+                                            ${job.title}
+                                        </h4>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full text-xs font-medium">
+                                                ${job.category}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <button onclick="event.stopPropagation(); window.open('${job.jobUrl}', '_blank')" class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-2 rounded-lg hover:shadow-lg transition-all font-semibold text-sm whitespace-nowrap">
+                                        Apply Now
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterJobs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const jobType = document.getElementById('jobTypeFilter').value;
+            const category = document.getElementById('categoryFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            let filtered = jobs.filter(job => {
+                const matchesSearch = job.title.toLowerCase().includes(searchTerm) ||
+                                     job.company.toLowerCase().includes(searchTerm) ||
+                                     job.category.toLowerCase().includes(searchTerm) ||
+                                     job.location.toLowerCase().includes(searchTerm);
+                
+                const matchesType = jobType === 'all' || job.type === jobType;
+                const matchesCategory = category === 'all' || job.category === category;
+
+                return matchesSearch && matchesType && matchesCategory;
+            });
+
+            // Sort
+            if (sort === 'recent') {
+                filtered.sort((a, b) => new Date(b.posted) - new Date(a.posted));
+            } else if (sort === 'company-asc') {
+                filtered.sort((a, b) => a.company.localeCompare(b.company));
+            } else if (sort === 'company-desc') {
+                filtered.sort((a, b) => b.company.localeCompare(a.company));
+            }
+
+            renderJobs(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('jobTypeFilter').value = 'all';
+            document.getElementById('categoryFilter').value = 'all';
+            document.getElementById('sortFilter').value = 'recent';
+            document.getElementById('jobTypeFilterMobile').value = 'all';
+            document.getElementById('categoryFilterMobile').value = 'all';
+            document.getElementById('sortFilterMobile').value = 'recent';
+            filterJobs();
+        }
+
+        function toggleMobileFilters() {
+            const filters = document.getElementById('mobileFilters');
+            const chevron = document.getElementById('filterChevron');
+            filters.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        function syncFilters(type) {
+            if (type === 'jobType') {
+                const value = document.getElementById('jobTypeFilterMobile').value;
+                document.getElementById('jobTypeFilter').value = value;
+            } else if (type === 'category') {
+                const value = document.getElementById('categoryFilterMobile').value;
+                document.getElementById('categoryFilter').value = value;
+            } else if (type === 'sort') {
+                const value = document.getElementById('sortFilterMobile').value;
+                document.getElementById('sortFilter').value = value;
+            }
+            filterJobs();
+        }
+
+        // CSV Upload Handler
+        function handleCSVUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result;
+                const lines = text.split('\n');
+                const newJobs = [];
+
+                // Skip header row
+                for (let i = 1; i < lines.length; i++) {
+                    const line = lines[i].trim();
+                    if (!line) continue;
+
+                    // Split by comma (handle quotes)
+                    const parts = line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+                    
+                    if (parts.length >= 7) {
+                        const company = parts[0].replace(/"/g, '').trim();
+                        const companyUrl = parts[1].replace(/"/g, '').trim();
+                        const title = parts[2].replace(/"/g, '').trim();
+                        const jobUrl = parts[3].replace(/"/g, '').trim();
+                        const type = parts[4].replace(/"/g, '').trim();
+                        const category = parts[5].replace(/"/g, '').trim();
+                        const location = parts[6].replace(/"/g, '').trim();
+                        const posted = parts[7] ? parts[7].replace(/"/g, '').trim() : new Date().toISOString().split('T')[0];
+
+                        if (company && title && jobUrl) {
+                            newJobs.push({
+                                company,
+                                companyUrl: companyUrl || jobUrl,
+                                title,
+                                jobUrl,
+                                type: type || 'Full-time',
+                                category: category || 'Other',
+                                location: location || 'Remote - Worldwide',
+                                posted
+                            });
+                        }
+                    }
+                }
+
+                if (newJobs.length > 0) {
+                    jobs = newJobs;
+                    jobs.sort((a, b) => new Date(b.posted) - new Date(a.posted));
+                    renderJobs(jobs);
+                    
+                    alert(`Successfully loaded ${newJobs.length} jobs!`);
+                } else {
+                    alert('No valid data found in CSV. Please check the format.');
+                }
+            };
+
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Download current data as CSV
+        function downloadCSV() {
+            const csvContent = [
+                ['Company', 'Company URL', 'Job Title', 'Job URL', 'Type', 'Category', 'Location', 'Posted Date'],
+                ...jobs.map(j => [j.company, j.companyUrl, j.title, j.jobUrl, j.type, j.category, j.location, j.posted])
+            ].map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'emeremote-jobs.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            jobs.sort((a, b) => new Date(b.posted) - new Date(a.posted));
+            renderJobs(jobs);
+            document.getElementById('searchInput').addEventListener('input', filterJobs);
+        });
+    </script>
+</body>
+</html>           
